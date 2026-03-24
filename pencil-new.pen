@@ -1,0 +1,2538 @@
+{
+  "version": "2.9",
+  "children": [
+    {
+      "type": "frame",
+      "id": "bi8Au",
+      "x": 0,
+      "y": 0,
+      "name": "PromiseLand Backend Architecture",
+      "clip": true,
+      "width": 1200,
+      "fill": "#0d0f14",
+      "layout": "vertical",
+      "gap": 28,
+      "padding": 48,
+      "children": [
+        {
+          "type": "text",
+          "id": "pykf6",
+          "name": "h1",
+          "fill": "#f0f2ff",
+          "content": "PromiseLand — Backend System Design",
+          "fontFamily": "Inter",
+          "fontSize": 32,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "Q2CH3",
+          "name": "tag",
+          "fill": "#8a91ad",
+          "textGrowth": "fixed-width",
+          "width": "fill_container",
+          "content": "Rails API · PostgreSQL · Redis · Jobs · Auth · OpenAPI",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "yo2y1",
+          "name": "secA",
+          "fill": "#a5b4fc",
+          "content": "A. System context",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "0rXNN",
+          "name": "rowA",
+          "width": "fill_container",
+          "gap": 10,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "ABSGl",
+              "name": "bx",
+              "width": 140,
+              "fill": "#13161e",
+              "cornerRadius": 8,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#2a2f42"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Q1LmP",
+                  "fill": "#f0f2ff",
+                  "content": "React (Vite)",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "jJzEQ",
+                  "fill": "#8a91ad",
+                  "textGrowth": "fixed-width",
+                  "width": 112,
+                  "content": "fetch + credentials",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "L0q2Z",
+              "fill": "#4e5569",
+              "content": "→",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "IVJze",
+              "name": "bz",
+              "width": 168,
+              "fill": "#1c2030",
+              "cornerRadius": 8,
+              "stroke": {
+                "align": "inside",
+                "thickness": 2,
+                "fill": "#4f46e5"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "qFmQo",
+                  "fill": "#a5b4fc",
+                  "content": "Rails 8 API",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "WyqUk",
+                  "fill": "#8a91ad",
+                  "textGrowth": "fixed-width",
+                  "width": 140,
+                  "content": "api/v1 · Puma",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "ZgwRv",
+              "fill": "#4e5569",
+              "content": "→",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "70rNB",
+              "name": "cpg",
+              "width": 150,
+              "fill": "#13161e",
+              "cornerRadius": 8,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#2a2f42"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "aXNa0",
+                  "fill": "#f0f2ff",
+                  "content": "PostgreSQL",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "NEkD3",
+                  "fill": "#8a91ad",
+                  "textGrowth": "fixed-width",
+                  "width": 122,
+                  "content": "OLTP · FK + CHECK",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "YAhf6",
+          "name": "secB",
+          "fill": "#a5b4fc",
+          "content": "B. Platform services (supporting)",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "zYFoS",
+          "name": "rowB",
+          "width": "fill_container",
+          "gap": 10,
+          "children": [
+            {
+              "type": "frame",
+              "id": "xwvF8",
+              "name": "r1",
+              "width": 200,
+              "fill": "#13161e",
+              "cornerRadius": 8,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#2a2f42"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "iygdO",
+                  "fill": "#f0f2ff",
+                  "content": "Redis",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "fvb8Z",
+                  "fill": "#8a91ad",
+                  "textGrowth": "fixed-width",
+                  "width": 172,
+                  "content": "Cache · rate limits · queue broker",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Nbi6U",
+              "name": "r2",
+              "width": 220,
+              "fill": "#13161e",
+              "cornerRadius": 8,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#2a2f42"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KTxVc",
+                  "fill": "#f0f2ff",
+                  "content": "Solid Queue / Jobs",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "3iQ98",
+                  "fill": "#8a91ad",
+                  "textGrowth": "fixed-width",
+                  "width": 192,
+                  "content": "GradeSubmission · mailers",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FhWSJ",
+              "name": "r3",
+              "width": 200,
+              "fill": "#13161e",
+              "cornerRadius": 8,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#2a2f42"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "E8R3r",
+                  "fill": "#f0f2ff",
+                  "content": "Object storage (opt)",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Ey5wo",
+                  "fill": "#8a91ad",
+                  "textGrowth": "fixed-width",
+                  "width": 172,
+                  "content": "S3-compatible assets",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "H7Lws",
+              "name": "r4",
+              "width": 200,
+              "fill": "#1a1d28",
+              "cornerRadius": 8,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#4e5569"
+              },
+              "layout": "vertical",
+              "gap": 6,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "i7yPx",
+                  "fill": "#8a91ad",
+                  "content": "Kafka (future)",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "jSFQn",
+                  "fill": "#4e5569",
+                  "textGrowth": "fixed-width",
+                  "width": 172,
+                  "content": "Analytics/events — not MVP",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "9nL0X",
+          "name": "secC",
+          "fill": "#a5b4fc",
+          "content": "C. Auth & security",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "qsyC3",
+          "name": "authBox",
+          "width": "fill_container",
+          "fill": "#13161e",
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "4ou1z",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "JWT in httpOnly cookie · SameSite · CSRF strategy for cookie APIs · bcrypt (password_digest) · optional OAuth (GitHub) later",
+              "lineHeight": 1.35,
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "bYJ7Z",
+          "name": "secD",
+          "fill": "#a5b4fc",
+          "content": "D. API surface (namespaces)",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "m5Txp",
+          "name": "apiBox",
+          "width": "fill_container",
+          "fill": "#13161e",
+          "cornerRadius": 8,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "0pj8H",
+              "fill": "#8a91ad",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "POST /api/v1/auth/register | login | logout | refresh",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "uFORi",
+              "fill": "#8a91ad",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "GET /api/v1/me · lessons · challenges · submissions · progress",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "wTGrl",
+              "fill": "#4e5569",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "OpenAPI 3 + JSON · idempotency on submit (optional)",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "byQZP",
+          "name": "secE",
+          "fill": "#a5b4fc",
+          "content": "E. PostgreSQL — tables (MVP)",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "mEpJl",
+          "name": "tblUsers",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#4f46e5"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "yWpCu",
+              "fill": "#a5b4fc",
+              "content": "users",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "ixfJQ",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · email UNIQUE NOT NULL · username UNIQUE NOT NULL · password_digest NOT NULL · role DEFAULT user · timestamps",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jJd3F",
+          "name": "tblProf",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "J9DnK",
+              "fill": "#a5b4fc",
+              "content": "user_profiles",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "HpD35",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · user_id FK UNIQUE NOT NULL · display_name · experience_level CHECK (beginner|intermediate|advanced) · avatar_url · timestamps",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ljpEk",
+          "name": "tblLess",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "Tyqrc",
+              "fill": "#a5b4fc",
+              "content": "lessons",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "mEhIZ",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · slug UNIQUE NOT NULL · title · summary · difficulty · position NOT NULL · published boolean DEFAULT false · timestamps",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CYJ40",
+          "name": "tblCh",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "A8824",
+              "fill": "#a5b4fc",
+              "content": "challenges",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "g33uN",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · lesson_id FK NOT NULL · slug UNIQUE NOT NULL · title · prompt_md · starter_code · solution_code_private · difficulty · xp_reward >= 0 · published · timestamps · INDEX (lesson_id, position)",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "viocf",
+          "name": "tblT",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "RLd4b",
+              "fill": "#a5b4fc",
+              "content": "challenge_tests",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "dLNvF",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · challenge_id FK NOT NULL · name NOT NULL · test_code NOT NULL · visibility CHECK (public|hidden) · weight numeric · position NOT NULL · UNIQUE (challenge_id, name)",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "HnQe2",
+          "name": "tblH",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "48pta",
+              "fill": "#a5b4fc",
+              "content": "hints",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "WGrbL",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · challenge_id FK NOT NULL · tier >= 1 · content_md · xp_penalty DEFAULT 0 · timestamps",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "V1oOo",
+          "name": "tblSub",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "E3ikx",
+              "fill": "#a5b4fc",
+              "content": "submissions",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "inEB5",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · user_id FK NOT NULL · challenge_id FK NOT NULL · code_snapshot NOT NULL · status CHECK (queued|running|passed|failed|error) · runtime_ms · pass_rate 0-1 · submitted_at NOT NULL · INDEX (user_id, challenge_id)",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "5SM30",
+          "name": "tblSR",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "TKbSW",
+              "fill": "#a5b4fc",
+              "content": "submission_results",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "w7CS8",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · submission_id FK NOT NULL · test_name NOT NULL · passed boolean · message · execution_time_ms",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "z2muU",
+          "name": "tblUCP",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "4wQ3W",
+              "fill": "#a5b4fc",
+              "content": "user_challenge_progress",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "VtwkU",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · user_id FK NOT NULL · challenge_id FK NOT NULL · state CHECK (not_started|in_progress|completed) · attempts_count >= 0 · best_score · completed_at · UNIQUE (user_id, challenge_id)",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ufyi8",
+          "name": "tblULP",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#2a2f42"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "toSPC",
+              "fill": "#a5b4fc",
+              "content": "user_lesson_progress",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "khS90",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · user_id FK NOT NULL · lesson_id FK NOT NULL · percent_complete 0-100 · completed_at · last_challenge_id FK · UNIQUE (user_id, lesson_id)",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XpuaV",
+          "name": "tblRT",
+          "width": "fill_container",
+          "fill": "#0d0f14",
+          "cornerRadius": 6,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#3d3d5c"
+          },
+          "layout": "vertical",
+          "gap": 6,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "sCIV0",
+              "fill": "#a5b4fc",
+              "content": "sessions / refresh_tokens (optional JWT rotation)",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "NZUFq",
+              "fill": "#f0f2ff",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "id PK · user_id FK NOT NULL · token_digest NOT NULL · expires_at NOT NULL · user_agent · ip · revoked_at · INDEX (user_id)",
+              "lineHeight": 1.25,
+              "fontFamily": "Inter",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "dDs27",
+          "name": "secF",
+          "fill": "#a5b4fc",
+          "content": "F. Observability & ops",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "GDsqA",
+          "fill": "#8a91ad",
+          "textGrowth": "fixed-width",
+          "width": "fill_container",
+          "content": "Sentry · structured JSON logs · health /ready · metrics (latency, queue depth, grade timeouts)",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "lBcmv",
+      "x": 1220,
+      "y": 0,
+      "name": "G. Rails app/ layout (promiseland-api)",
+      "width": 540,
+      "fill": "#0d0f14",
+      "cornerRadius": 12,
+      "stroke": {
+        "align": "inside",
+        "thickness": 1,
+        "fill": "#2a2f42"
+      },
+      "layout": "vertical",
+      "gap": 14,
+      "padding": 36,
+      "children": [
+        {
+          "type": "text",
+          "id": "2jiDH",
+          "fill": "#a5b4fc",
+          "content": "G. Rails app/ layout",
+          "fontFamily": "Inter",
+          "fontSize": 20,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "fDqNX",
+          "fill": "#f0f2ff",
+          "textGrowth": "fixed-width",
+          "width": "fill_container",
+          "content": "app/\n  controllers/api/v1/   auth, users, lessons, challenges, submissions, progress, hints\n  models/\n  concerns/\n  services/\n    auth/\n    grading/\n    progress/\n  jobs/\n  controllers/concerns/\n  serializers/\n  policies/\n  mailers/\n\nconfig/   routes.rb, initializers, credentials\n\ndb/\n  migrate/\n  seeds/\n\nspec/   requests, models, services, jobs\n\nlib/\n  sandbox/ (optional JS runner)",
+          "lineHeight": 1.35,
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "O8BjF",
+      "x": 1220,
+      "y": 520,
+      "name": "H. ERD (core relationships)",
+      "clip": true,
+      "width": 1480,
+      "fill": "#f8fafc",
+      "cornerRadius": 12,
+      "stroke": {
+        "align": "inside",
+        "thickness": 1,
+        "fill": "#e2e8f0"
+      },
+      "layout": "vertical",
+      "gap": 14,
+      "padding": 32,
+      "children": [
+        {
+          "type": "text",
+          "id": "Pi5Lj",
+          "name": "ttlH",
+          "fill": "#1e3a8a",
+          "content": "H. ERD — schema (table view)",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "lGfds",
+          "name": "erd_canvas",
+          "clip": true,
+          "width": 1400,
+          "height": 900,
+          "fill": "#ffffff",
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#e2e8f0"
+          },
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "FwQND",
+              "x": 0,
+              "y": 0,
+              "name": "edges_layer",
+              "width": 1400,
+              "height": 900,
+              "fill": "#00000000",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "IGXMh",
+                  "x": 246,
+                  "y": 112,
+                  "name": "e_up_v",
+                  "fill": "#cbd5e1",
+                  "width": 4,
+                  "height": 262
+                },
+                {
+                  "type": "rectangle",
+                  "id": "WqP6z",
+                  "x": 248,
+                  "y": 110,
+                  "name": "e_up_h",
+                  "fill": "#cbd5e1",
+                  "width": 152,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "jX7e2",
+                  "x": 246,
+                  "y": 324,
+                  "name": "e_us_v",
+                  "fill": "#cbd5e1",
+                  "width": 4,
+                  "height": 50
+                },
+                {
+                  "type": "rectangle",
+                  "id": "hdscu",
+                  "x": 248,
+                  "y": 322,
+                  "name": "e_us_h",
+                  "fill": "#cbd5e1",
+                  "width": 152,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "lHbSb",
+                  "x": 248,
+                  "y": 542,
+                  "name": "e_u_sub_h",
+                  "fill": "#cbd5e1",
+                  "width": 472,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "w13Pv",
+                  "x": 950,
+                  "y": 542,
+                  "name": "e_sub_sr_h",
+                  "fill": "#cbd5e1",
+                  "width": 70,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "WddS2",
+                  "x": 248,
+                  "y": 682,
+                  "name": "e_l_c_h",
+                  "fill": "#cbd5e1",
+                  "width": 152,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "q71No",
+                  "x": 598,
+                  "y": 112,
+                  "name": "e_ch_ct_v",
+                  "fill": "#cbd5e1",
+                  "width": 4,
+                  "height": 572
+                },
+                {
+                  "type": "rectangle",
+                  "id": "BtpPB",
+                  "x": 600,
+                  "y": 110,
+                  "name": "e_ch_ct_h",
+                  "fill": "#cbd5e1",
+                  "width": 120,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ZialN",
+                  "x": 600,
+                  "y": 342,
+                  "name": "e_ch_hi_h",
+                  "fill": "#cbd5e1",
+                  "width": 120,
+                  "height": 2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "QGPvI",
+                  "x": 600,
+                  "y": 542,
+                  "name": "e_ch_sub_h",
+                  "fill": "#cbd5e1",
+                  "width": 120,
+                  "height": 2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "l3p1F",
+              "x": 48,
+              "y": 310,
+              "name": "tbl_users",
+              "clip": true,
+              "width": 200,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Tqoqn",
+                  "name": "hdrU",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "1RNJK",
+                      "fill": "#ffffff",
+                      "content": "users",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RHz3L",
+                  "name": "bodyU",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NRjp5",
+                      "name": "rU1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VnKRj",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "UNUYN",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JM5yF",
+                      "name": "rU2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "W8eZO",
+                          "fill": "#0f172a",
+                          "content": "email",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "AIbKG",
+                          "fill": "#64748b",
+                          "content": "varchar",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Jc34R",
+                      "name": "rU3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NlMlX",
+                          "fill": "#0f172a",
+                          "content": "created_at",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "JtPjZ",
+                          "fill": "#64748b",
+                          "content": "timestamptz",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "4bkw0",
+              "x": 400,
+              "y": 48,
+              "name": "tbl_user_profiles",
+              "clip": true,
+              "width": 200,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "8lghh",
+                  "name": "hdrUP",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pa8kl",
+                      "fill": "#ffffff",
+                      "content": "user_profiles",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "2Zv08",
+                  "name": "bodyUP",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "FBEXY",
+                      "name": "rP1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JLLDX",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "lY5JO",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pk0Kd",
+                      "name": "rP2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OHUZa",
+                          "fill": "#0f172a",
+                          "content": "user_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "sQVGJ",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ynGAN",
+                      "name": "rP3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BeakX",
+                          "fill": "#0f172a",
+                          "content": "display_name",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NZuxT",
+                          "fill": "#64748b",
+                          "content": "varchar",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cXZ33",
+              "x": 400,
+              "y": 260,
+              "name": "tbl_sessions",
+              "clip": true,
+              "width": 200,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CIdsg",
+                  "name": "hdrS",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "AhVOy",
+                      "fill": "#ffffff",
+                      "content": "sessions",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qKOoq",
+                  "name": "bodyS",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TLFkS",
+                      "name": "rS1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UwVdF",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QsF87",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pZXGd",
+                      "name": "rS2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LUjg9",
+                          "fill": "#0f172a",
+                          "content": "user_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "zCUMZ",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "So7ss",
+                      "name": "rS3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HJ4Ai",
+                          "fill": "#0f172a",
+                          "content": "expires_at",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "tNXBq",
+                          "fill": "#64748b",
+                          "content": "timestamptz",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yO6jA",
+              "x": 720,
+              "y": 48,
+              "name": "tbl_challenge_tests",
+              "clip": true,
+              "width": 220,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "wmxOw",
+                  "name": "hdrCT",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "D9xAU",
+                      "fill": "#ffffff",
+                      "content": "challenge_tests",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XQDO1",
+                  "name": "bodyCT",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Eb59p",
+                      "name": "rCT1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Iy24o",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "zIcG8",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XMBeb",
+                      "name": "rCT2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zB6hE",
+                          "fill": "#0f172a",
+                          "content": "challenge_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Q6Vu0",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c4A7p",
+                      "name": "rCT3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i96Qo",
+                          "fill": "#0f172a",
+                          "content": "stdin",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HgNWA",
+                          "fill": "#64748b",
+                          "content": "text",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "awYTN",
+              "x": 720,
+              "y": 280,
+              "name": "tbl_hints",
+              "clip": true,
+              "width": 200,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VsYgl",
+                  "name": "hdrH",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "g8NZS",
+                      "fill": "#ffffff",
+                      "content": "hints",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JmBpG",
+                  "name": "bodyH",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "kKEaI",
+                      "name": "rH1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eI3K3",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TX6k0",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QV7uX",
+                      "name": "rH2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "9xAAD",
+                          "fill": "#0f172a",
+                          "content": "challenge_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "5FmBn",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Nkbht",
+                      "name": "rH3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bF2HX",
+                          "fill": "#0f172a",
+                          "content": "body",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "I0OYi",
+                          "fill": "#64748b",
+                          "content": "text",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "VzQay",
+              "x": 720,
+              "y": 480,
+              "name": "tbl_submissions",
+              "clip": true,
+              "width": 230,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Dd3ip",
+                  "name": "hdrSub",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZFcFw",
+                      "fill": "#ffffff",
+                      "content": "submissions",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "W5Mdg",
+                  "name": "bodySub",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "r2Q7k",
+                      "name": "rSub1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "n1GAR",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TyXP9",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WJ0oV",
+                      "name": "rSub2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QBGdl",
+                          "fill": "#0f172a",
+                          "content": "user_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LNyo3",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uDlG0",
+                      "name": "rSub3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Uachg",
+                          "fill": "#0f172a",
+                          "content": "challenge_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "3NiNZ",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YcKlE",
+              "x": 1020,
+              "y": 480,
+              "name": "tbl_submission_results",
+              "clip": true,
+              "width": 240,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Y6yVV",
+                  "name": "hdrSR",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fAqeP",
+                      "fill": "#ffffff",
+                      "content": "submission_results",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DOLaM",
+                  "name": "bodySR",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "VPPeG",
+                      "name": "rSR1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JEXFS",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "zZUl0",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G2k98",
+                      "name": "rSR2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iSbMY",
+                          "fill": "#0f172a",
+                          "content": "submission_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ji7pm",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "90gPe",
+                      "name": "rSR3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "nDevw",
+                          "fill": "#0f172a",
+                          "content": "passed",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "JPMm9",
+                          "fill": "#64748b",
+                          "content": "boolean",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cSixe",
+              "x": 48,
+              "y": 620,
+              "name": "tbl_lessons",
+              "clip": true,
+              "width": 200,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pkkFr",
+                  "name": "hdrL",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UaIk7",
+                      "fill": "#ffffff",
+                      "content": "lessons",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v6eqn",
+                  "name": "bodyL",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mZNAm",
+                      "name": "rL1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "C7tRN",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "l1IAv",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "2JFld",
+                      "name": "rL2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "5mQCW",
+                          "fill": "#0f172a",
+                          "content": "title",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "uHMqT",
+                          "fill": "#64748b",
+                          "content": "varchar",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "6v2kI",
+                      "name": "rL3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "1Sljh",
+                          "fill": "#0f172a",
+                          "content": "position",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "PcUl7",
+                          "fill": "#64748b",
+                          "content": "int",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "2uWsf",
+              "x": 400,
+              "y": 620,
+              "name": "tbl_challenges",
+              "clip": true,
+              "width": 200,
+              "fill": "#ffffff",
+              "cornerRadius": 6,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#cbd5e1"
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mXH6T",
+                  "name": "hdrC",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#1e40af",
+                  "padding": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yMlxA",
+                      "fill": "#ffffff",
+                      "content": "challenges",
+                      "fontFamily": "Inter",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PioVX",
+                  "name": "bodyC",
+                  "width": "fill_container",
+                  "fill": "#f1f5f9",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "yz1WX",
+                      "name": "rC1",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UTv3l",
+                          "fill": "#0f172a",
+                          "content": "id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "c5UtK",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yA09Y",
+                      "name": "rC2",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kgDPN",
+                          "fill": "#0f172a",
+                          "content": "lesson_id",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "REj6Z",
+                          "fill": "#64748b",
+                          "content": "bigint",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "48cOP",
+                      "name": "rC3",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        10,
+                        6
+                      ],
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xHqlO",
+                          "fill": "#0f172a",
+                          "content": "title",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "3oOch",
+                          "fill": "#64748b",
+                          "content": "varchar",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "qzt1Y",
+              "x": 388,
+              "y": 318,
+              "name": "mark_sessions_1n",
+              "fill": "#94a3b8",
+              "content": "<",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "cb1LM",
+              "x": 388,
+              "y": 678,
+              "name": "mark_challenges_1n",
+              "fill": "#94a3b8",
+              "content": "<",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "sNBf8",
+              "x": 708,
+              "y": 106,
+              "name": "mark_ct_1n",
+              "fill": "#94a3b8",
+              "content": "<",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "qohKl",
+              "x": 708,
+              "y": 338,
+              "name": "mark_hints_1n",
+              "fill": "#94a3b8",
+              "content": "<",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "VJbDT",
+              "x": 708,
+              "y": 538,
+              "name": "mark_sub_1n",
+              "fill": "#94a3b8",
+              "content": "<",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "Qdw5l",
+              "x": 1008,
+              "y": 538,
+              "name": "mark_sr_1n",
+              "fill": "#94a3b8",
+              "content": "<",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "UN0zw",
+          "name": "ftrH",
+          "fill": "#64748b",
+          "textGrowth": "fixed-width",
+          "width": "fill_container",
+          "content": "Also: user_lesson_progress (FK → users, lessons) · user_challenge_progress (FK → users, challenges). Submissions carries user_id + challenge_id. Symbol `<` marks the many side of a 1:N relationship.",
+          "lineHeight": 1.4,
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "normal"
+        }
+      ]
+    }
+  ]
+}
